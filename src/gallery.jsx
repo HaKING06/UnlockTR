@@ -9,10 +9,13 @@ import {
 } from "lucide-react";
 import { Cover } from "./components";
 import { RetryImage } from "./retry-image";
-import { useSession } from "./state";
 
 export function GameGallery({ game }) {
-  const { nsfw } = useSession();
+  if (game.is_adult || !game.cover_image_url) return null;
+  return <ImageGallery key={game.id} game={game} />;
+}
+
+function ImageGallery({ game }) {
   const images = [
     ...new Set([game.cover_image_url, ...(game.gallery_images || [])]),
   ];
@@ -22,7 +25,6 @@ export function GameGallery({ game }) {
   const [viewerOpen, setViewerOpen] = useState(false);
   const viewer = useRef(null);
   const selected = images[index] || images[0];
-  const restricted = game.is_adult && !nsfw;
   const move = (step) =>
     setIndex((i) => (i + step + images.length) % images.length);
   useEffect(() => {
@@ -31,7 +33,6 @@ export function GameGallery({ game }) {
       paused ||
       interacting ||
       viewerOpen ||
-      restricted ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
@@ -40,7 +41,7 @@ export function GameGallery({ game }) {
         setIndex((i) => (i + 1) % images.length);
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [images.length, paused, interacting, viewerOpen, restricted, index]);
+  }, [images.length, paused, interacting, viewerOpen, index]);
   return (
     <section
       className="game-gallery"
@@ -58,18 +59,16 @@ export function GameGallery({ game }) {
           game={{ ...game, cover_image_url: selected }}
           detail
         />
-        {!restricted && (
-          <button
-            className="gallery-expand"
-            onClick={() => {
-              viewer.current.showModal();
-              setViewerOpen(true);
-            }}
-          >
-            <Expand size={15} /> Tam boyut
-          </button>
-        )}
-        {images.length > 1 && !restricted && (
+        <button
+          className="gallery-expand"
+          onClick={() => {
+            viewer.current.showModal();
+            setViewerOpen(true);
+          }}
+        >
+          <Expand size={15} /> Tam boyut
+        </button>
+        {images.length > 1 && (
           <div className="gallery-arrows">
             <button
               className="gallery-arrow"
@@ -111,7 +110,6 @@ export function GameGallery({ game }) {
               aria-label={`${i + 1}. görseli göster`}
               aria-pressed={i === index}
               onClick={() => setIndex(i)}
-              className={restricted ? "sensitive-thumb" : ""}
             >
               <RetryImage
                 key={src}
@@ -150,7 +148,7 @@ export function GameGallery({ game }) {
             <X />
           </button>
         </div>
-        {!restricted && (
+        {viewerOpen && (
           <img
             src={selected}
             alt={`${game.title} · ${index + 1}. görsel`}

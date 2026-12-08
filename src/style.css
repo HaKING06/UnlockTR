@@ -656,7 +656,7 @@ select {
     transform 0.6s ease,
     filter 0.5s ease;
 }
-.game-card:hover .cover:not(.restricted) img {
+.game-card:hover .cover img {
   transform: scale(1.06);
 }
 .cover:after {
@@ -795,74 +795,6 @@ select {
   color: #f8a7a9;
   font-size: 10px;
   white-space: nowrap;
-}
-.restricted img,
-.restricted .cover-fallback {
-  filter: blur(20px) brightness(0.6);
-  transform: scale(1.15);
-}
-.adult {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(135deg, #33333355, #1a1a1a9c);
-  backdrop-filter: blur(6px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 18px;
-  color: #fff;
-}
-.adult-symbol {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  background: #ffffff0b;
-  border: 1px solid #ffffff20;
-  border-radius: 12px;
-  color: #ffc8ca;
-  margin-bottom: 10px;
-  box-shadow: 0 0 30px #dd7d8010;
-}
-.adult strong {
-  font-size: 13px;
-  font-weight: 600;
-}
-.adult p {
-  font-size: 10px;
-  color: #ceb0b1;
-  margin: 6px 0 12px;
-}
-.adult button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #ffffff0d;
-  border: 1px solid #ffffff30;
-  backdrop-filter: blur(12px);
-  padding: 8px 10px;
-  border-radius: 6px;
-  color: #ffe8e9;
-  font-size: 9px;
-  min-height: 34px;
-}
-.adult button:hover {
-  background: #ffffff20;
-}
-.nsfw-mark {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  font-size: 7px;
-  letter-spacing: 1px;
-  color: #d5bcbd;
-  border: 1px solid #dbbdbe35;
-  border-radius: 4px;
-  padding: 4px 6px;
-  background: #22222245;
 }
 .empty {
   background:
@@ -2172,23 +2104,6 @@ p[role="status"]:empty {
   .card-bottom button {
     font-size: 11px;
   }
-  .adult-symbol {
-    height: 44px;
-    width: 44px;
-  }
-  .adult strong {
-    font-size: 14px;
-  }
-  .adult p {
-    font-size: 11px;
-  }
-  .adult button {
-    font-size: 10px;
-    padding: 10px;
-  }
-  .nsfw-mark {
-    font-size: 8px;
-  }
   .empty {
     padding: 34px 18px;
     border-radius: 10px;
@@ -2367,26 +2282,6 @@ p[role="status"]:empty {
     font-size: 11px;
     padding: 15px;
   }
-  .modal .adult strong {
-    font-size: 13px;
-  }
-  .modal .adult p {
-    font-size: 9px;
-  }
-  .modal .adult button {
-    font-size: 8px;
-  }
-  .modal .adult-symbol {
-    width: 32px;
-    height: 32px;
-    margin-bottom: 6px;
-  }
-  .modal .adult-symbol svg {
-    width: 17px;
-  }
-  .modal .adult p {
-    margin-bottom: 8px;
-  }
   .panel {
     margin: 25px 0 35px;
     padding: 20px;
@@ -2491,22 +2386,6 @@ p[role="status"]:empty {
 }
 .account {
   gap: 9px;
-}
-.nsfw-toggle {
-  position: relative;
-}
-.nsfw-toggle small {
-  font-size: 6px;
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  background: var(--panel);
-  padding: 1px 3px;
-  border-radius: 3px;
-}
-.nsfw-toggle.enabled {
-  color: var(--accent);
-  background: #ff959816;
 }
 .header-vip {
   color: #e3c586;
@@ -3369,9 +3248,6 @@ p[role="status"]:empty {
   .account .theme-toggle {
     width: 26px;
   }
-  .account .nsfw-toggle {
-    width: 26px;
-  }
   .header-vip {
     padding: 5px;
   }
@@ -3558,9 +3434,6 @@ p[role="status"]:empty {
   }
   .game-layout .cover {
     aspect-ratio: 16/11;
-  }
-  .game-layout .adult button {
-    font-size: 9px;
   }
   .download-panel {
     padding: 24px;
@@ -4807,11 +4680,6 @@ body {
   background: #ffffff09;
   border-color: #ffffff24;
 }
-.adult {
-  background: #12121265;
-  backdrop-filter: blur(22px);
-  border: 1px solid #ffffff12;
-}
 .auth-layout {
   position: relative;
   background:
@@ -5025,15 +4893,6 @@ body {
   }
 }
 
-.card-brand-bug {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  object-fit: contain;
-  opacity: 0.7;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 4px #000);
-}
 
 /* 0.5.2: header is above content stacking contexts created by glass panels. */
 .site-header {
@@ -5059,9 +4918,6 @@ body {
   border-radius: 10px;
   background: var(--raised);
   margin-bottom: 16px;
-}
-.editor-cover-preview.restricted {
-  filter: blur(16px);
 }
 .editor-checklist {
   padding: 14px;
@@ -5895,11 +5751,6 @@ body {
     display: block;
   }
   .topbar .theme-toggle,
-  .topbar .nsfw-toggle {
-    width: 28px;
-    min-width: 28px;
-    padding: 4px;
-  }
   .topbar .wallet-nav {
     padding: 6px 5px;
   }
@@ -6003,10 +5854,6 @@ body {
 .report-title > span {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-.cover.restricted > img {
-  filter: blur(24px);
-  transform: scale(1.1);
 }
 [data-theme="light"] {
   --bg: #f4f4f5;

@@ -31,11 +31,7 @@ export function AccountPage() {
     setBusy(true);
     let body = Object.fromEntries(new FormData(e.currentTarget));
     if (path === "/me")
-      for (const key of [
-        "show_nsfw",
-        "announcements_enabled",
-        "favorite_updates_enabled",
-      ])
+      for (const key of ["announcements_enabled", "favorite_updates_enabled"])
         body[key] = body[key] === "on";
     try {
       const d = await api(path, { token: s.token, method, body });
@@ -118,18 +114,6 @@ export function AccountPage() {
                   maxLength={40}
                   required
                 />
-                <label className="switch-row">
-                  <span>
-                    <strong>Yetişkin kapaklarını göster</strong>
-                    <small>18 yaşından büyük olduğunu onaylarsın.</small>
-                  </span>
-                  <input
-                    type="checkbox"
-                    name="show_nsfw"
-                    defaultChecked={s.nsfw}
-                    key={String(s.nsfw)}
-                  />
-                </label>
                 <label className="switch-row">
                   <span>
                     <strong>Platform duyuruları</strong>

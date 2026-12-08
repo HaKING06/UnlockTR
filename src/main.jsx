@@ -34,7 +34,6 @@ import {
   WifiOff,
   Clock3,
   ChevronDown,
-  Eye,
   Crown,
   Settings,
   Mail,
@@ -104,7 +103,7 @@ const WalletPage = lazy(() =>
 const FavoritesPage = lazy(() =>
   import("./favorites-page").then((m) => ({ default: m.FavoritesPage })),
 );
-const VERSION = "0.11.5";
+const VERSION = "0.11.6";
 class RouteBoundary extends React.Component {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -131,8 +130,8 @@ function Brand({ compact = false }) {
         className={compact ? "brand-compact" : "brand-wide"}
         src={
           compact
-            ? "/brand/compact.webp?v=0.11.5"
-            : "/brand/horizontal.webp?v=0.11.5"
+            ? "/brand/compact.webp?v=0.11.6"
+            : "/brand/horizontal.webp?v=0.11.6"
         }
         alt="UTRZONE · Underground Translation & Reworks"
         width={compact ? 240 : 290}
@@ -140,7 +139,7 @@ function Brand({ compact = false }) {
       />
       <img
         className="brand-mobile"
-        src="/brand/compact.webp?v=0.11.5"
+        src="/brand/compact.webp?v=0.11.6"
         alt="UTR · UTRZONE"
         width="190"
         height="36"
@@ -158,24 +157,14 @@ function getTheme() {
   }
 }
 function GameCard({ game }) {
-  const { nsfw: reveal } = useSession();
   return (
     <article className="game-card">
       <div className="card-art">
         <Cover game={game} />
-        <img
-          className="card-brand-bug"
-          src="/brand/mark.webp?v=0.11.5"
-          alt=""
-          width="58"
-          height="28"
-        />
-        {(!game.is_adult || reveal) && (
-          <div className="card-image-label">
-            <span>{game.engine}</span>
-            {game.is_adult && <span className="age-badge">18+</span>}
-          </div>
-        )}
+        <div className="card-image-label">
+          <span>{game.engine}</span>
+          {game.is_adult && <span className="age-badge">18+</span>}
+        </div>
       </div>
       <div className="game-content">
         <div className="tags">
@@ -228,7 +217,7 @@ function Skeletons() {
         <div className="skeleton-card" key={i}>
           <img
             className="loading-mark"
-            src="/brand/mark.webp?v=0.11.5"
+            src="/brand/mark.webp?v=0.11.6"
             alt=""
             width="90"
             height="36"
@@ -244,7 +233,7 @@ function Skeletons() {
 }
 function App() {
   const routeKey = useClientNavigation(ADMIN);
-  const { token, user, nsfw, showNsfw, logout } = useSession();
+  const { token, user, logout } = useSession();
   const [theme, setTheme] = useState(getTheme),
     [games, setGames] = useState(() =>
       ["patch", "mod"].includes(
@@ -445,18 +434,6 @@ function App() {
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             >
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-            <button
-              className={"icon nsfw-toggle " + (nsfw ? "enabled" : "")}
-              aria-label={
-                nsfw ? "18+ kapaklarını gizle" : "18+ kapaklarını göster"
-              }
-              aria-pressed={nsfw}
-              onClick={() => showNsfw(!nsfw)}
-              title="18+ içerik tercihi"
-            >
-              <Eye size={17} />
-              <small>18+</small>
             </button>
             <a href="/vip" className="header-vip" aria-label="VIP üyelik">
               <Crown size={17} />
@@ -813,7 +790,7 @@ function App() {
               <div className="community-visual" aria-hidden="true">
                 <span />
                 <img
-                  src="/brand/mark.webp?v=0.11.5"
+                  src="/brand/mark.webp?v=0.11.6"
                   alt=""
                   width="120"
                   height="50"

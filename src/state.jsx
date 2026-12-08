@@ -1,14 +1,6 @@
-import { preferencesAllowed } from "./consent";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { api } from "./api";
 const SessionContext = createContext(null);
-const get = (key) => {
-  try {
-    return preferencesAllowed() ? localStorage.getItem(key) : null;
-  } catch {
-    return null;
-  }
-};
 export function SessionProvider({ children }) {
   const [token, setToken] = useState(() => {
       try {
@@ -29,7 +21,6 @@ export function SessionProvider({ children }) {
       return null;
     }),
     [loading, setLoading] = useState(true);
-  const [nsfw, setNsfw] = useState(() => get("utrzone-nsfw") === "true");
   const [favoriteIds, setFavoriteIds] = useState([]);
   useEffect(() => {
     if (!token) {
@@ -57,7 +48,6 @@ export function SessionProvider({ children }) {
   function setSession(data) {
     setToken(data?.token || "");
     setUser(data?.user || null);
-    if (data?.user) setNsfw(!!data.user.show_nsfw);
     try {
       if (data?.token) {
         localStorage.setItem("utrzone-token", data.token);
@@ -82,11 +72,6 @@ export function SessionProvider({ children }) {
         try {
           localStorage.setItem("utrzone-profile", JSON.stringify(u));
         } catch {}
-        setNsfw(u.show_nsfw);
-        try {
-          if (preferencesAllowed())
-            localStorage.setItem("utrzone-nsfw", String(u.show_nsfw));
-        } catch {}
       })
       .catch((e) => {
         if (e.status === 401) setSession(null);
@@ -110,7 +95,6 @@ export function SessionProvider({ children }) {
     const apply = (e) => {
       try {
         if (e.detail.preferences) {
-          localStorage.setItem("utrzone-nsfw", String(nsfw));
           localStorage.setItem(
             "theme",
             document.documentElement.dataset.theme || "dark",
@@ -123,26 +107,7 @@ export function SessionProvider({ children }) {
     };
     window.addEventListener("utrzone-consent", apply);
     return () => window.removeEventListener("utrzone-consent", apply);
-  }, [nsfw]);
-  async function showNsfw(value) {
-    setNsfw(value);
-    try {
-      if (preferencesAllowed())
-        localStorage.setItem("utrzone-nsfw", String(value));
-    } catch {}
-    if (user) {
-      try {
-        const d = await api("/me", {
-          method: "PATCH",
-          token,
-          body: { display_name: user.display_name, show_nsfw: value },
-        });
-        setUser(d.user);
-      } catch {
-        /* Local preference remains available if API is temporarily offline. */
-      }
-    }
-  }
+  }, []);
   async function logout() {
     try {
       if (token) await api("/auth/logout", { method: "POST", token });
@@ -158,8 +123,6 @@ export function SessionProvider({ children }) {
         loading,
         setSession,
         logout,
-        nsfw,
-        showNsfw,
         favoriteIds,
         toggleFavorite,
       }}
@@ -173,7 +136,7 @@ export function nextPath(fallback = "/") {
   const next = new URLSearchParams(location.search).get("next");
   return next?.startsWith("/") &&
     !next.startsWith("//") &&
-    !next.includes("\\") &&
+    !/[\\\t\r\n]/.test(next) &&
     !/^\/(login|register|verify)(?:[/?#]|$)/.test(next)
     ? next
     : fallback;

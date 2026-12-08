@@ -195,7 +195,7 @@ const help = [
   ],
   [
     "Görseller ve içerik filtresi nasıl çalışıyor?",
-    "18+ kapaklar başlangıçta gizlidir. Reşit kullanıcılar görünürlüğü üst menüden veya hesap ayarlarından değiştirebilir. Galeride otomatik slaytı duraklatabilir, oklarla gezebilir ve görseli tam boyutta açabilirsin.",
+    "18+ oyunlar görselsiz yayınlanır. Diğer oyunların galerisinde otomatik slaytı duraklatabilir, oklarla gezebilir ve görseli tam boyutta açabilirsin.",
   ],
   [
     "VIP ve UCoin aynı şey mi?",

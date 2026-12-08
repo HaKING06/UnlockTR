@@ -137,7 +137,6 @@
 }
 .brand img,
 .auth-brand-mark,
-.card-brand-bug,
 .community-visual > img {
   background: transparent;
 }
@@ -214,10 +213,6 @@
 .detail-cover:after {
   display: none;
 }
-.detail-cover.restricted > img {
-  filter: blur(25px);
-  transform: scale(1.03);
-}
 .gallery-expand {
   position: absolute;
   right: 12px;
@@ -265,9 +260,6 @@
   height: 100%;
   object-fit: cover;
   border-radius: 5px;
-}
-.sensitive-thumb img {
-  filter: blur(16px);
 }
 .image-viewer {
   width: min(1200px, 94vw);
@@ -865,9 +857,6 @@
   padding: 8px 10px;
   border-top: 1px solid var(--line);
 }
-.preview-sensitive > img {
-  filter: blur(15px);
-}
 .editor-section > .editor-media-preview {
   max-width: 300px;
 }
@@ -902,9 +891,6 @@
   width: 100%;
   max-height: none;
   object-fit: contain;
-}
-.gallery-stage .adult {
-  z-index: 2;
 }
 @media (max-width: 1000px) {
   .footer-directory {
