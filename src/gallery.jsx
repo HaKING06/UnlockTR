@@ -11,7 +11,7 @@ import { Cover } from "./components";
 import { RetryImage } from "./retry-image";
 
 export function GameGallery({ game }) {
-  if (game.is_adult || !game.cover_image_url) return null;
+  if (!game.cover_image_url) return null;
   return <ImageGallery key={game.id} game={game} />;
 }
 

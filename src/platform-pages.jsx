@@ -195,7 +195,7 @@ const help = [
   ],
   [
     "Görseller ve içerik filtresi nasıl çalışıyor?",
-    "18+ oyunlar görselsiz yayınlanır. Diğer oyunların galerisinde otomatik slaytı duraklatabilir, oklarla gezebilir ve görseli tam boyutta açabilirsin.",
+    "18+ oyunlarda genel izleyiciye uygun görseller kullanılır. Galeride otomatik slaytı duraklatabilir, oklarla gezebilir ve görseli tam boyutta açabilirsin.",
   ],
   [
     "VIP ve UCoin aynı şey mi?",

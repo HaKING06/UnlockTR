@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Gamepad2 } from "lucide-react";
 
 export function Cover({ game, detail = false, onSize }) {
-  if (game.is_adult || !game.cover_image_url)
+  if (!game.cover_image_url)
     return (
       <div className={"cover" + (detail ? " detail-cover" : "")}>
         <div className="cover-fallback">
@@ -57,7 +57,7 @@ function GameCover({ game, detail, onSize }) {
       ) : (
         <div className="cover-fallback">
           <img
-            src="/brand/mark.webp?v=0.11.6"
+            src="/brand/mark.webp?v=0.11.7"
             alt="UTR"
             width="110"
             height="55"

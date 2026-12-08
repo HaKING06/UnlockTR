@@ -119,11 +119,10 @@ export default {
       const h = escapeHtml,
         title = gameTitle(game),
         desc = gameDescription(game);
-      const image = game.is_adult
-        ? SITE_ORIGIN + "/brand/social-card.png"
-        : game.cover_image_url;
-      const extra = `<link rel="canonical" href="${h(canonical)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="rating" content="${game.is_adult ? "adult" : "general"}"><meta property="og:url" content="${h(canonical)}"><script id="utrzone-game-schema" nonce="${nonce}" type="application/ld+json">${safeJson(gameSchema(game))}</script><script id="utrzone-game-data" nonce="${nonce}" type="application/json">${safeJson(game.is_adult ? { ...game, cover_image_url: null, gallery_images: [] } : game)}</script>`;
-      const body = `<main class="seo-game"><nav aria-label="İçerik yolu"><a href="/">Kütüphane</a> / ${h(game.title)}</nav><h1>${h(title.replace(" | UTRZONE", ""))}</h1><p>${h(game.engine)} · Sürüm ${h(game.version)}</p><p>${h(game.description)}</p>${game.is_adult ? "<p>18+ yetişkin içerik. Bu oyun için görsel yayımlanmaz.</p>" : ""}${game.installation_notes ? "<h2>Kurulum</h2><p>" + h(game.installation_notes) + "</p>" : ""}<a href="/help">Kurulum ve indirme yardımı</a></main>`;
+      const image =
+        game.cover_image_url || SITE_ORIGIN + "/brand/social-card.png";
+      const extra = `<link rel="canonical" href="${h(canonical)}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="rating" content="${game.is_adult ? "adult" : "general"}"><meta property="og:url" content="${h(canonical)}"><script id="utrzone-game-schema" nonce="${nonce}" type="application/ld+json">${safeJson(gameSchema(game))}</script><script id="utrzone-game-data" nonce="${nonce}" type="application/json">${safeJson(game.is_adult && !game.images_reviewed ? { ...game, cover_image_url: null, gallery_images: [] } : game)}</script>`;
+      const body = `<main class="seo-game"><nav aria-label="İçerik yolu"><a href="/">Kütüphane</a> / ${h(game.title)}</nav><h1>${h(title.replace(" | UTRZONE", ""))}</h1><p>${h(game.engine)} · Sürüm ${h(game.version)}</p><p>${h(game.description)}</p>${game.is_adult ? "<p>18+ yetişkin içerik.</p>" : ""}${game.installation_notes ? "<h2>Kurulum</h2><p>" + h(game.installation_notes) + "</p>" : ""}<a href="/help">Kurulum ve indirme yardımı</a></main>`;
       return new HTMLRewriter()
         .on('link[rel="canonical"], meta[name="robots"]', {
           element: (e) => e.remove(),

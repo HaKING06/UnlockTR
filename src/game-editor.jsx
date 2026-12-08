@@ -31,6 +31,7 @@ const empty = {
   is_hidden: false,
   engine: "Ren'Py",
   is_adult: false,
+  images_reviewed: false,
   has_tr_patch: true,
   has_mod: false,
   mod_types: [],
@@ -59,7 +60,15 @@ export function GameEditor({ id, onDone, onDirtyChange }) {
   const change = (key, value) => {
     setDirty(true);
     if (key === "cover_image_url") setCoverFailed(false);
-    setDraft((d) => ({ ...d, [key]: value }));
+    setDraft((d) => ({
+      ...d,
+      ...(key === "cover_image_url" ||
+      key === "gallery_images" ||
+      key === "is_adult"
+        ? { images_reviewed: false }
+        : {}),
+      [key]: value,
+    }));
   };
   useEffect(() => {
     const warn = (e) => {
@@ -135,7 +144,6 @@ export function GameEditor({ id, onDone, onDirtyChange }) {
     try {
       const body = {
         ...draft,
-        ...(draft.is_adult ? { cover_image_url: "", gallery_images: [] } : {}),
         early_access_until: draft.early_access_until
           ? new Date(draft.early_access_until).toISOString()
           : null,
@@ -255,148 +263,149 @@ export function GameEditor({ id, onDone, onDirtyChange }) {
                       ))}
                     </Select>
                   </label>
-                  {!draft.is_adult && (
-                    <Field
-                      label="Kapak görseli HTTPS URL *"
-                      type="url"
-                      value={draft.cover_image_url}
-                      maxLength={2048}
-                      required
-                      onChange={(e) =>
-                        change("cover_image_url", e.target.value)
-                      }
-                      placeholder="https://utr.haking.tr/games/oyun-adi/cover.webp"
-                    />
-                  )}
+                  <Field
+                    label="Kapak görseli HTTPS URL *"
+                    type="url"
+                    value={draft.cover_image_url}
+                    maxLength={2048}
+                    required={!draft.is_adult || draft.images_reviewed}
+                    onChange={(e) => change("cover_image_url", e.target.value)}
+                    placeholder="https://utr.haking.tr/games/oyun-adi/cover.webp"
+                  />
                 </div>
-                {!draft.is_adult && (
-                  <>
-                    <EditorImagePreview
-                      url={draft.cover_image_url}
-                      label="Kapak önizlemesi"
-                    />
-                    <section className="editor-gallery">
-                      <h4>
-                        Görsel galerisi{" "}
-                        <span>{draft.gallery_images.length}/12</span>
-                      </h4>
-                      <p className="field-help">
-                        Kapak dışında en fazla 12 görsel ekleyebilirsin. Büyük
-                        görüntü için en az 1600px genişlikte kaynak önerilir;
-                        küçük görseli büyütmek ayrıntı kazandırmaz.
-                      </p>
-                      {draft.gallery_images.map((url, index) => (
-                        <div className="gallery-url-row" key={index}>
-                          <EditorImagePreview
-                            url={url}
-                            label={`${index + 1}. görsel önizlemesi`}
-                          />
-                          <div className="gallery-entry-fields">
-                            <Field
-                              label={`${index + 1}. görsel HTTPS adresi`}
-                              type="url"
-                              value={url}
-                              required
-                              maxLength={2048}
-                              onChange={(e) =>
-                                change(
-                                  "gallery_images",
-                                  draft.gallery_images.map((v, i) =>
-                                    i === index ? e.target.value : v,
-                                  ),
-                                )
-                              }
-                            />
-                            <div className="gallery-row-actions">
-                              <button
-                                type="button"
-                                className="secondary small-button"
-                                aria-label={`${index + 1}. görseli yukarı taşı`}
-                                disabled={index === 0}
-                                onClick={() =>
-                                  change(
-                                    "gallery_images",
-                                    reorderImages(
-                                      draft.gallery_images,
-                                      index,
-                                      index - 1,
-                                    ),
-                                  )
-                                }
-                              >
-                                <ArrowUp size={14} /> Yukarı
-                              </button>
-                              <button
-                                type="button"
-                                className="secondary small-button"
-                                aria-label={`${index + 1}. görseli aşağı taşı`}
-                                disabled={
-                                  index === draft.gallery_images.length - 1
-                                }
-                                onClick={() =>
-                                  change(
-                                    "gallery_images",
-                                    reorderImages(
-                                      draft.gallery_images,
-                                      index,
-                                      index + 1,
-                                    ),
-                                  )
-                                }
-                              >
-                                <ArrowDown size={14} /> Aşağı
-                              </button>
-                              <button
-                                type="button"
-                                className="secondary small-button"
-                                disabled={!url}
-                                onClick={() => {
-                                  setDirty(true);
-                                  setDraft((d) => ({
-                                    ...d,
-                                    ...promoteCover(
-                                      d.cover_image_url,
-                                      d.gallery_images,
-                                      index,
-                                    ),
-                                  }));
-                                }}
-                              >
-                                Kapak yap
-                              </button>
-                              <button
-                                type="button"
-                                className="text-danger"
-                                onClick={() =>
-                                  change(
-                                    "gallery_images",
-                                    draft.gallery_images.filter(
-                                      (_, i) => i !== index,
-                                    ),
-                                  )
-                                }
-                              >
-                                Kaldır
-                              </button>
-                            </div>
-                          </div>
+                <EditorImagePreview
+                  url={draft.cover_image_url}
+                  label="Kapak önizlemesi"
+                />
+                <section className="editor-gallery">
+                  <h4>
+                    Görsel galerisi{" "}
+                    <span>{draft.gallery_images.length}/12</span>
+                  </h4>
+                  <p className="field-help">
+                    Kapak dışında en fazla 12 görsel ekleyebilirsin. Büyük
+                    görüntü için en az 1600px genişlikte kaynak önerilir; küçük
+                    görseli büyütmek ayrıntı kazandırmaz.
+                  </p>
+                  {draft.gallery_images.map((url, index) => (
+                    <div className="gallery-url-row" key={index}>
+                      <EditorImagePreview
+                        url={url}
+                        label={`${index + 1}. görsel önizlemesi`}
+                      />
+                      <div className="gallery-entry-fields">
+                        <Field
+                          label={`${index + 1}. görsel HTTPS adresi`}
+                          type="url"
+                          value={url}
+                          required
+                          maxLength={2048}
+                          onChange={(e) =>
+                            change(
+                              "gallery_images",
+                              draft.gallery_images.map((v, i) =>
+                                i === index ? e.target.value : v,
+                              ),
+                            )
+                          }
+                        />
+                        <div className="gallery-row-actions">
+                          <button
+                            type="button"
+                            className="secondary small-button"
+                            aria-label={`${index + 1}. görseli yukarı taşı`}
+                            disabled={index === 0}
+                            onClick={() =>
+                              change(
+                                "gallery_images",
+                                reorderImages(
+                                  draft.gallery_images,
+                                  index,
+                                  index - 1,
+                                ),
+                              )
+                            }
+                          >
+                            <ArrowUp size={14} /> Yukarı
+                          </button>
+                          <button
+                            type="button"
+                            className="secondary small-button"
+                            aria-label={`${index + 1}. görseli aşağı taşı`}
+                            disabled={index === draft.gallery_images.length - 1}
+                            onClick={() =>
+                              change(
+                                "gallery_images",
+                                reorderImages(
+                                  draft.gallery_images,
+                                  index,
+                                  index + 1,
+                                ),
+                              )
+                            }
+                          >
+                            <ArrowDown size={14} /> Aşağı
+                          </button>
+                          <button
+                            type="button"
+                            className="secondary small-button"
+                            disabled={!url}
+                            onClick={() => {
+                              setDirty(true);
+                              setDraft((d) => ({
+                                ...d,
+                                ...promoteCover(
+                                  d.cover_image_url,
+                                  d.gallery_images,
+                                  index,
+                                ),
+                              }));
+                            }}
+                          >
+                            Kapak yap
+                          </button>
+                          <button
+                            type="button"
+                            className="text-danger"
+                            onClick={() =>
+                              change(
+                                "gallery_images",
+                                draft.gallery_images.filter(
+                                  (_, i) => i !== index,
+                                ),
+                              )
+                            }
+                          >
+                            Kaldır
+                          </button>
                         </div>
-                      ))}
-                      <button
-                        type="button"
-                        className="secondary small-button"
-                        disabled={draft.gallery_images.length >= 12}
-                        onClick={() =>
-                          change("gallery_images", [
-                            ...draft.gallery_images,
-                            "",
-                          ])
-                        }
-                      >
-                        + Görsel ekle
-                      </button>
-                    </section>
-                  </>
+                      </div>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className="secondary small-button"
+                    disabled={draft.gallery_images.length >= 12}
+                    onClick={() =>
+                      change("gallery_images", [...draft.gallery_images, ""])
+                    }
+                  >
+                    + Görsel ekle
+                  </button>
+                </section>
+                {draft.is_adult && (
+                  <label className="switch-row">
+                    <span>
+                      Kapak ve galeri görselleri genel izleyiciye uygun
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={draft.images_reviewed}
+                      onChange={(event) =>
+                        change("images_reviewed", event.target.checked)
+                      }
+                    />
+                  </label>
                 )}
                 <label className="field">
                   Yayın görünürlüğü
@@ -467,7 +476,7 @@ export function GameEditor({ id, onDone, onDirtyChange }) {
                     />
                     <span>
                       <strong>18+ / NSFW</strong>
-                      <small>Görselsiz yayınlanır</small>
+                      <small>Oyun 18+ kategorisinde listelenir</small>
                     </span>
                   </label>
                 </div>
@@ -627,18 +636,16 @@ export function GameEditor({ id, onDone, onDirtyChange }) {
                 />
               </div>
               <span className="eyebrow">YAYIN ÖZETİ</span>
-              {!draft.is_adult &&
-                draft.cover_image_url.startsWith("https://") &&
-                !coverFailed && (
-                  <img
-                    className="editor-cover-preview"
-                    src={draft.cover_image_url}
-                    alt="Kapak önizlemesi"
-                    referrerPolicy="no-referrer"
-                    onError={() => setCoverFailed(true)}
-                  />
-                )}
-              {!draft.is_adult && coverFailed && (
+              {draft.cover_image_url.startsWith("https://") && !coverFailed && (
+                <img
+                  className="editor-cover-preview"
+                  src={draft.cover_image_url}
+                  alt="Kapak önizlemesi"
+                  referrerPolicy="no-referrer"
+                  onError={() => setCoverFailed(true)}
+                />
+              )}
+              {coverFailed && (
                 <p className="notice">
                   Kapak yüklenemedi. Görsel adresini kontrol et.
                 </p>
@@ -679,7 +686,7 @@ export function GameEditor({ id, onDone, onDirtyChange }) {
                     ? draft.mod_types.length + " mod türü"
                     : "Mod seçilmedi"}
                 </li>
-                <li>{draft.is_adult ? "18+ · Görselsiz" : "Genel içerik"}</li>
+                <li>{draft.is_adult ? "18+ içerik" : "Genel içerik"}</li>
                 <li>
                   {draft.trlink_url
                     ? "Standart bağlantı hazır"

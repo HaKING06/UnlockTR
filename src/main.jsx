@@ -103,7 +103,7 @@ const WalletPage = lazy(() =>
 const FavoritesPage = lazy(() =>
   import("./favorites-page").then((m) => ({ default: m.FavoritesPage })),
 );
-const VERSION = "0.11.6";
+const VERSION = "0.11.7";
 class RouteBoundary extends React.Component {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -130,8 +130,8 @@ function Brand({ compact = false }) {
         className={compact ? "brand-compact" : "brand-wide"}
         src={
           compact
-            ? "/brand/compact.webp?v=0.11.6"
-            : "/brand/horizontal.webp?v=0.11.6"
+            ? "/brand/compact.webp?v=0.11.7"
+            : "/brand/horizontal.webp?v=0.11.7"
         }
         alt="UTRZONE · Underground Translation & Reworks"
         width={compact ? 240 : 290}
@@ -139,7 +139,7 @@ function Brand({ compact = false }) {
       />
       <img
         className="brand-mobile"
-        src="/brand/compact.webp?v=0.11.6"
+        src="/brand/compact.webp?v=0.11.7"
         alt="UTR · UTRZONE"
         width="190"
         height="36"
@@ -217,7 +217,7 @@ function Skeletons() {
         <div className="skeleton-card" key={i}>
           <img
             className="loading-mark"
-            src="/brand/mark.webp?v=0.11.6"
+            src="/brand/mark.webp?v=0.11.7"
             alt=""
             width="90"
             height="36"
@@ -790,7 +790,7 @@ function App() {
               <div className="community-visual" aria-hidden="true">
                 <span />
                 <img
-                  src="/brand/mark.webp?v=0.11.6"
+                  src="/brand/mark.webp?v=0.11.7"
                   alt=""
                   width="120"
                   height="50"

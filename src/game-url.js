@@ -89,9 +89,7 @@ export function updateGameSeo(game) {
     ["og:url", SITE_ORIGIN + gamePath(game)],
     [
       "og:image",
-      game.is_adult
-        ? SITE_ORIGIN + "/brand/social-card.png"
-        : game.cover_image_url,
+      game.cover_image_url || SITE_ORIGIN + "/brand/social-card.png",
     ],
   ])
     set(`meta[property="${property}"]`, "meta", { property, content });
